@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaloriTrack — Enkel kaloriräkning</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #111418;
+      color: #ffffff;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* BANNER */
+    .banner {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 60px 24px 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #FF6B9D;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #8B949E;
+      max-width: 480px;
+      margin: 16px auto 0;
+    }
+
+    /* SCREENSHOT SECTION */
+    .showcase {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      padding: 48px 24px;
+      flex-wrap: wrap;
+    }
+
+    .phone-frame {
+      position: relative;
+    }
+
+    .phone-frame img {
+      width: 220px;
+      border-radius: 28px;
+      box-shadow: 0 0 60px rgba(255, 107, 157, 0.25), 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .showcase-text {
+      max-width: 360px;
+    }
+
+    .showcase-text h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #8B949E;
+      font-size: 0.95rem;
+    }
+
+    .feature-list li::before {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF6B9D;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    /* MACRO PILLS */
+    .macros {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 0 24px 56px;
+    }
+
+    .macro-pill {
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .macro-pill.carbs  { background: rgba(248,113,113,0.15); color: #F87171; border: 1px solid rgba(248,113,113,0.3); }
+    .macro-pill.protein{ background: rgba(96,165,250,0.15);  color: #60A5FA; border: 1px solid rgba(96,165,250,0.3); }
+    .macro-pill.fat    { background: rgba(251,191,36,0.15);  color: #FBBF24; border: 1px solid rgba(251,191,36,0.3); }
+    .macro-pill.cal    { background: rgba(255,107,157,0.15); color: #FF6B9D; border: 1px solid rgba(255,107,157,0.3); }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: #2D333B;
+      margin: 0 24px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: #8B949E;
+      font-size: 0.8rem;
+    }
+
+    footer a {
+      color: #FF6B9D;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <img class="banner" src="images/banner.jpg" alt="CaloriTrack banner" />
+
+  <section class="hero">
+    <h1>CaloriTrack</h1>
+    <p>Enkel och snygg kaloriräkning för Android — håll koll på vad du äter utan krångel.</p>
+  </section>
+
+  <section class="showcase">
+    <div class="phone-frame">
+      <img src="images/smartphonestart.png" alt="CaloriTrack skärmdump" />
+    </div>
+    <div class="showcase-text">
+      <h2>Allt du behöver, inget du inte behöver</h2>
+      <ul class="feature-list">
+        <li>Sök bland miljontals produkter via Open Food Facts</li>
+        <li>Logga måltider snabbt — frukost, lunch, middag och mellanmål</li>
+        <li>Se kalorier och makronäringsämnen i realtid</li>
+        <li>Välj enhet — gram, dl, msk, portion och mer</li>
+        <li>Mörkt premium-tema med vacker design</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="macros">
+    <span class="macro-pill cal">Kalorier</span>
+    <span class="macro-pill carbs">Kolhydrater</span>
+    <span class="macro-pill protein">Protein</span>
+    <span class="macro-pill fat">Fett</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <footer>
+    <p>CaloriTrack &copy; 2026 &nbsp;·&nbsp; <a href="https://github.com/jncode99/CaloriTrack">GitHub</a></p>
+  </footer>
+
+</body>
+</html>
