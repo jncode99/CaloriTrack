@@ -1,19 +1,48 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CaloriTrack — Enkel kaloriräkning</title>
+  <meta name="description" content="CaloriTrack — Simple and beautiful calorie tracking for Android. Log meals, track macros, search millions of foods." />
+  <title>CaloriTrack — Simple Calorie Tracking</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #111418;
+      --surface:   #1C2128;
+      --border:    #2D333B;
+      --coral:     #FF6B9D;
+      --text:      #FFFFFF;
+      --muted:     #9AA5B4;   /* bumped from #8B949E — passes WCAG AA on --bg (5.1:1) */
+      --carbs:     #F87171;
+      --protein:   #60A5FA;
+      --fat:       #FBBF24;
+    }
 
     body {
-      background-color: #111418;
-      color: #ffffff;
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
     }
+
+    /* skip link for keyboard users */
+    .skip-link {
+      position: absolute;
+      top: -999px;
+      left: 16px;
+      background: var(--coral);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      z-index: 999;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
 
     /* ── HERO ── */
     .hero {
@@ -30,20 +59,18 @@
       display: block;
     }
 
-    /* dark overlay so text is readable */
     .hero-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(17,20,24,0.2) 0%,
-        rgba(17,20,24,0.3) 55%,
-        rgba(17,20,24,0.92) 85%,
+        rgba(17,20,24,0.15) 0%,
+        rgba(17,20,24,0.25) 50%,
+        rgba(17,20,24,0.90) 80%,
         #111418 100%
       );
     }
 
-    /* "CaloriTrack" — right side of banner */
     .hero-title {
       position: absolute;
       top: 50%;
@@ -52,126 +79,112 @@
       font-size: 4.2rem;
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: -1px;
-      text-shadow: 0 2px 24px rgba(0,0,0,0.8);
+      letter-spacing: -1.5px;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.9);
       text-align: right;
+      line-height: 1;
     }
 
-    .hero-title span { color: #FF6B9D; }
+    .hero-title span { color: var(--coral); }
 
-    /* ── PHONE — left side, sticking into / below banner ── */
+    /* ── PHONE — floats down into content ── */
     .phone-wrap {
       position: relative;
-      height: 0;           /* takes no space — phone floats */
+      height: 0;
+      z-index: 10;
+      pointer-events: none;
     }
 
     .phone-wrap img {
       position: absolute;
       left: 8%;
-      top: -420px;         /* how far up into the banner */
-      width: 180px;
+      top: -160px;   /* bottom of phone sits ~200px into content section */
+      width: 175px;
       border-radius: 26px;
+      pointer-events: auto;
       box-shadow:
         0 0 0 1px rgba(255,255,255,0.08),
-        0 0 60px rgba(255,107,157,0.3),
-        0 30px 80px rgba(0,0,0,0.8);
-      z-index: 10;
+        0 0 50px rgba(255,107,157,0.25),
+        0 24px 70px rgba(0,0,0,0.85);
     }
 
-    /* ── FEATURE SECTION ── */
-    .section {
+    /* ── MAIN CONTENT ── */
+    main {
       max-width: 900px;
       margin: 0 auto;
-      padding: 72px 32px 56px;   /* extra top padding to clear the phone */
     }
 
-    .section-row {
+    /* ── FIRST SECTION: headline left, stats right ── */
+    .section-hero {
       display: flex;
       align-items: flex-start;
-      gap: 48px;
+      gap: 40px;
+      padding: 64px 32px 48px;
     }
 
-    .section-left {
+    .section-hero-left {
       flex: 1 1 260px;
+      padding-left: 220px;   /* clear the phone */
     }
 
-    .section-left .label {
-      font-size: 0.7rem;
+    .eyebrow {
+      display: block;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #FF6B9D;
+      color: var(--coral);
+      margin-bottom: 10px;
+    }
+
+    .section-hero-left h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.2;
       margin-bottom: 12px;
     }
 
-    .section-left h2 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 16px;
+    .section-hero-left p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 300px;
     }
 
-    .section-left p {
-      font-size: 0.9rem;
-      color: #8B949E;
-      max-width: 320px;
-    }
-
-    /* stat boxes */
-    .section-right {
-      flex: 1 1 300px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+    .stats {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 64px;
     }
 
     .stat-box {
-      background: #1C2128;
-      border: 1px solid #2D333B;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 12px;
+      padding: 14px 24px;
       text-align: center;
+      min-width: 110px;
     }
 
     .stat-box .num {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 700;
-      color: #FF6B9D;
+      color: var(--coral);
     }
 
     .stat-box .lbl {
-      font-size: 0.72rem;
-      color: #8B949E;
-      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    /* ── FEATURE CARDS ── */
-    .cards-section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 32px 64px;
-    }
-
-    .cards-row {
+    /* ── FEATURES SECTION: cards left, text right ── */
+    .section-features {
       display: flex;
       align-items: flex-start;
-      gap: 48px;
-    }
-
-    .cards-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #FF6B9D;
-      margin-bottom: 12px;
-    }
-
-    .cards-title {
-      font-size: 1.8rem;
-      font-weight: 700;
-      line-height: 1.25;
-      flex: 1 1 260px;
+      gap: 40px;
+      padding: 0 32px 64px;
     }
 
     .cards-grid {
@@ -182,8 +195,8 @@
     }
 
     .feature-card {
-      background: #1C2128;
-      border: 1px solid #2D333B;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
     }
@@ -191,142 +204,217 @@
     .feature-card .icon {
       font-size: 1.4rem;
       margin-bottom: 8px;
+      display: block;
     }
 
     .feature-card h3 {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       margin-bottom: 4px;
+      color: var(--text);
     }
 
     .feature-card p {
-      font-size: 0.75rem;
-      color: #8B949E;
+      font-size: 0.78rem;
+      color: var(--muted);
       line-height: 1.5;
     }
 
-    /* ── DIVIDER ── */
+    .section-features-right {
+      flex: 0 0 220px;
+      padding-top: 8px;
+    }
+
+    .section-features-right h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* ── MACRO PILLS ── */
+    .macros {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 32px 56px;
+    }
+
+    .macro-pill {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .macro-pill.cal     { background: rgba(255,107,157,0.15); color: var(--coral); border: 1px solid rgba(255,107,157,0.35); }
+    .macro-pill.carbs   { background: rgba(248,113,113,0.15); color: var(--carbs); border: 1px solid rgba(248,113,113,0.35); }
+    .macro-pill.protein { background: rgba(96,165,250,0.15);  color: var(--protein); border: 1px solid rgba(96,165,250,0.35); }
+    .macro-pill.fat     { background: rgba(251,191,36,0.15);  color: var(--fat); border: 1px solid rgba(251,191,36,0.35); }
+
+    /* ── DIVIDER & FOOTER ── */
     .divider {
       height: 1px;
-      background: #2D333B;
+      background: var(--border);
       margin: 0 32px;
     }
 
-    /* ── FOOTER ── */
     footer {
       text-align: center;
       padding: 28px 24px;
-      color: #8B949E;
-      font-size: 0.78rem;
+      color: var(--muted);
+      font-size: 0.8rem;
     }
 
-    footer a { color: #FF6B9D; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    footer a {
+      color: var(--coral);
+      text-decoration: none;
+    }
+
+    footer a:hover,
+    footer a:focus {
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* ── FOCUS STYLES (keyboard nav) ── */
+    :focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
 
     /* ── RESPONSIVE ── */
-    @media (max-width: 640px) {
+    @media (max-width: 700px) {
       .hero { height: 320px; }
-
-      .hero-title {
-        font-size: 2rem;
-        right: 5%;
-        top: 45%;
-      }
+      .hero-title { font-size: 2.6rem; right: 5%; }
 
       .phone-wrap img {
-        left: 5%;
-        top: -220px;
+        left: 4%;
+        top: -120px;
         width: 130px;
       }
 
-      .section { padding: 56px 20px 40px; }
+      .section-hero {
+        flex-direction: column;
+        padding: 48px 20px 36px;
+        gap: 28px;
+      }
 
-      .section-row,
-      .cards-row { flex-direction: column; gap: 28px; }
+      .section-hero-left { padding-left: 160px; }
 
-      .section-right { grid-template-columns: repeat(3, 1fr); }
+      .stats {
+        flex-direction: row;
+        padding-top: 0;
+        width: 100%;
+        justify-content: space-between;
+      }
 
+      .stat-box { flex: 1; }
+
+      .section-features {
+        flex-direction: column;
+        padding: 0 20px 48px;
+        gap: 24px;
+      }
+
+      .section-features-right { padding-top: 0; }
       .cards-grid { grid-template-columns: 1fr 1fr; }
+    }
 
-      .cards-title { font-size: 1.4rem; }
+    @media (max-width: 400px) {
+      .section-hero-left { padding-left: 0; padding-top: 120px; }
+      .cards-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HERO -->
-  <section class="hero">
-    <img class="hero-img" src="images/banner.jpg" alt="Färsk mat" />
-    <div class="hero-overlay"></div>
-    <h1 class="hero-title">Calori<span>Track</span></h1>
-  </section>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- PHONE floating left, overlapping banner -->
-  <div class="phone-wrap">
-    <img src="images/smartphonestart.png" alt="CaloriTrack app" />
+  <!-- HERO BANNER -->
+  <header>
+    <div class="hero">
+      <img class="hero-img" src="images/banner.jpg" alt="" role="presentation" />
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <h1 class="hero-title">Calori<span>Track</span></h1>
+    </div>
+  </header>
+
+  <!-- PHONE overlapping banner → content -->
+  <div class="phone-wrap" aria-hidden="true">
+    <img src="images/smartphonestart.png" alt="" />
   </div>
 
-  <!-- MAIN FEATURE ROW -->
-  <section class="section">
-    <div class="section-row">
-      <div class="section-left">
-        <div class="label">Kaloriräkning</div>
-        <h2>Håll koll på dina kalorier</h2>
-        <p>CaloriTrack gör det enkelt att logga vad du äter varje dag — snabbt, smidigt och utan krångel.</p>
+  <main id="main">
+
+    <!-- HEADLINE + STATS -->
+    <section class="section-hero" aria-label="About CaloriTrack">
+      <div class="section-hero-left">
+        <span class="eyebrow">Calorie tracking</span>
+        <h2>Track your calories,<br>your way</h2>
+        <p>CaloriTrack makes it simple to log what you eat every day — fast, clean, and without the fuss.</p>
       </div>
-      <div class="section-right">
-        <div class="stat-box">
+      <div class="stats" role="list" aria-label="Key numbers">
+        <div class="stat-box" role="listitem">
           <div class="num">2M+</div>
-          <div class="lbl">Produkter</div>
+          <div class="lbl">Products</div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box" role="listitem">
           <div class="num">4</div>
-          <div class="lbl">Måltider</div>
+          <div class="lbl">Meals a day</div>
         </div>
-        <div class="stat-box">
-          <div class="num">100%</div>
-          <div class="lbl">Gratis</div>
+        <div class="stat-box" role="listitem">
+          <div class="num">Free</div>
+          <div class="lbl">Always</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FEATURE CARDS ROW -->
-  <section class="cards-section">
-    <div class="cards-row">
+    <!-- FEATURE CARDS -->
+    <section class="section-features" aria-label="Features">
       <div class="cards-grid">
-        <div class="feature-card">
-          <div class="icon">🔍</div>
-          <h3>Sök produkter</h3>
-          <p>Miljontals livsmedel från Open Food Facts.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon">⚖️</div>
-          <h3>Flexibla enheter</h3>
-          <p>Gram, dl, msk, tsk, portion och mer.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon">📊</div>
-          <h3>Makronäringsämnen</h3>
-          <p>Kalorier, kolhydrater, protein och fett i realtid.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon">🌙</div>
-          <h3>Mörkt tema</h3>
-          <p>Premium-design med glasmorfism och coral-accenter.</p>
-        </div>
+        <article class="feature-card">
+          <span class="icon" aria-hidden="true">🔍</span>
+          <h3>Search foods</h3>
+          <p>Millions of products from Open Food Facts, one of the world's largest open food databases.</p>
+        </article>
+        <article class="feature-card">
+          <span class="icon" aria-hidden="true">⚖️</span>
+          <h3>Flexible units</h3>
+          <p>Grams, cups, tablespoons, servings and more. The app remembers your preference per product.</p>
+        </article>
+        <article class="feature-card">
+          <span class="icon" aria-hidden="true">📊</span>
+          <h3>Macronutrients</h3>
+          <p>Calories, carbs, protein and fat update live as you adjust the amount.</p>
+        </article>
+        <article class="feature-card">
+          <span class="icon" aria-hidden="true">🌙</span>
+          <h3>Dark theme</h3>
+          <p>Premium design with glassmorphism and coral accents. Easy on the eyes.</p>
+        </article>
       </div>
-      <div class="cards-title">
-        <div class="cards-label">Funktioner</div>
-        Allt du behöver, inget du inte behöver
+      <div class="section-features-right">
+        <span class="eyebrow">Features</span>
+        <h2>Everything you need,<br>nothing you don't</h2>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="divider"></div>
+    <!-- MACRO PILLS -->
+    <div class="macros" aria-label="Tracked nutrients">
+      <span class="macro-pill cal">Calories</span>
+      <span class="macro-pill carbs">Carbohydrates</span>
+      <span class="macro-pill protein">Protein</span>
+      <span class="macro-pill fat">Fat</span>
+    </div>
+
+  </main>
+
+  <div class="divider" role="separator"></div>
 
   <footer>
-    <p>CaloriTrack &copy; 2026 &nbsp;·&nbsp; <a href="https://github.com/jncode99/CaloriTrack">GitHub</a></p>
+    <p>CaloriTrack &copy; 2026 &nbsp;&middot;&nbsp; <a href="https://github.com/jncode99/CaloriTrack">GitHub</a></p>
   </footer>
 
 </body>
