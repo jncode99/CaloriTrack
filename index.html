@@ -87,20 +87,19 @@
 
     .hero-title span { color: var(--coral); }
 
-    /* ── PHONE — floats down into content ── */
+    /* ── PHONE — anchored to main, floats up into hero ── */
     .phone-wrap {
-      position: relative;
-      height: 0;
+      position: absolute;
+      left: 32px;   /* aligns with content left edge */
+      top: -160px;
       z-index: 10;
       pointer-events: none;
     }
 
     .phone-wrap img {
-      position: absolute;
-      left: 8%;
-      top: -160px;   /* bottom of phone sits ~200px into content section */
       width: 175px;
       border-radius: 26px;
+      display: block;
       pointer-events: auto;
       box-shadow:
         0 0 0 1px rgba(255,255,255,0.08),
@@ -110,6 +109,7 @@
 
     /* ── MAIN CONTENT ── */
     main {
+      position: relative;
       max-width: 900px;
       margin: 0 auto;
     }
@@ -119,12 +119,12 @@
       display: flex;
       align-items: flex-start;
       gap: 40px;
-      padding: 64px 32px 48px;
+      padding: 36px 32px 48px 260px;  /* more gap from phone, vertically centered */
     }
 
     .section-hero-left {
-      flex: 1 1 260px;
-      padding-left: 220px;   /* clear the phone */
+      flex: 0 0 auto;
+      max-width: 300px;
     }
 
     .eyebrow {
@@ -155,7 +155,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding-top: 64px;
     }
 
     .stat-box {
@@ -231,6 +230,105 @@
       line-height: 1.25;
     }
 
+    /* ── RINGS SECTION ── */
+    .section-rings {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 0 32px 64px;
+    }
+
+    .rings-left {
+      flex: 0 0 200px;
+    }
+
+    .rings-left h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 8px 0 10px;
+    }
+
+    .rings-left p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .rings-row {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ring-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 110px;
+      height: 110px;
+    }
+
+    .ring-svg {
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255,255,255,0.07);
+      stroke-width: 8;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 276.46;
+      stroke-dashoffset: 138;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ring-fill.cal     { stroke: var(--coral); }
+    .ring-fill.protein { stroke: var(--protein); }
+    .ring-fill.fat     { stroke: var(--fat); }
+
+    .ring-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+    }
+
+    .ring-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .ring-unit {
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .ring-lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
     /* ── MACRO PILLS ── */
     .macros {
       display: flex;
@@ -284,46 +382,78 @@
       border-radius: 4px;
     }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 700px) {
+    /* ── RESPONSIVE: tablet & phone (≤ 750px) ── */
+    @media (max-width: 750px) {
       .hero { height: 320px; }
       .hero-title { font-size: 2.6rem; right: 5%; }
 
-      .phone-wrap img {
-        left: 4%;
-        top: -120px;
-        width: 130px;
-      }
+      .phone-wrap        { left: 20px; top: -120px; }
+      .phone-wrap img    { width: 130px; }
 
+      /* hero section: stack vertically, phone on left via padding */
       .section-hero {
         flex-direction: column;
-        padding: 48px 20px 36px;
-        gap: 28px;
+        padding: 40px 20px 36px 160px;
+        gap: 20px;
       }
-
-      .section-hero-left { padding-left: 160px; }
+      .section-hero-left { max-width: 100%; }
 
       .stats {
         flex-direction: row;
-        padding-top: 0;
-        width: 100%;
-        justify-content: space-between;
+        gap: 12px;
       }
+      .stat-box { flex: 0 0 auto; }
 
-      .stat-box { flex: 1; }
+      /* rings: stack text above rings */
+      .section-rings {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 20px 48px;
+        gap: 20px;
+      }
+      .rings-left { flex: none; }
+      .rings-row {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+      .ring-item { padding: 16px 20px; }
 
+      /* features */
       .section-features {
         flex-direction: column;
         padding: 0 20px 48px;
         gap: 24px;
       }
-
       .section-features-right { padding-top: 0; }
       .cards-grid { grid-template-columns: 1fr 1fr; }
+
+      .macros  { padding: 0 20px 48px; }
+      .divider { margin: 0 20px; }
     }
 
-    @media (max-width: 400px) {
-      .section-hero-left { padding-left: 0; padding-top: 120px; }
+    /* ── RESPONSIVE: small phone (≤ 420px) ── */
+    @media (max-width: 420px) {
+      .hero { height: 260px; }
+      .hero-title { font-size: 2rem; right: 4%; }
+
+      /* phone centered in hero, text stacks below */
+      .phone-wrap {
+        left: 50%;
+        transform: translateX(-50%);
+        top: -80px;
+      }
+      .phone-wrap img { width: 110px; }
+
+      .section-hero {
+        padding: 200px 16px 32px 16px;
+        flex-direction: column;
+      }
+
+      .rings-row { gap: 8px; }
+      .ring-item { padding: 14px 14px; }
+      .ring-wrap { width: 90px; height: 90px; }
+
       .cards-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -341,12 +471,12 @@
     </div>
   </header>
 
-  <!-- PHONE overlapping banner → content -->
-  <div class="phone-wrap" aria-hidden="true">
-    <img src="images/smartphonestart.png" alt="" />
-  </div>
-
   <main id="main">
+
+    <!-- PHONE: anchored to main, floats free — text knows nothing about it -->
+    <div class="phone-wrap" aria-hidden="true">
+      <img src="images/smartphonestart.png" alt="" />
+    </div>
 
     <!-- HEADLINE + STATS -->
     <section class="section-hero" aria-label="About CaloriTrack">
@@ -364,10 +494,62 @@
           <div class="num">4</div>
           <div class="lbl">Meals a day</div>
         </div>
-        <div class="stat-box" role="listitem">
-          <div class="num">Free</div>
-          <div class="lbl">Always</div>
+      </div>
+    </section>
+
+    <!-- ANIMATED RINGS -->
+    <section class="section-rings" aria-label="Daily nutrition tracking">
+
+      <div class="rings-left">
+        <span class="eyebrow">Nutrition</span>
+        <h2>Dina makron,<br>live</h2>
+        <p>Kalorier, protein och fett uppdateras i realtid medan du loggar din mat.</p>
+      </div>
+
+      <div class="rings-row">
+
+        <div class="ring-item">
+          <div class="ring-wrap" id="ring-cal">
+            <svg class="ring-svg" viewBox="0 0 110 110" width="110" height="110" aria-hidden="true">
+              <circle class="ring-track" cx="55" cy="55" r="44"/>
+              <circle class="ring-fill cal" cx="55" cy="55" r="44" stroke-dashoffset="128"/>
+            </svg>
+            <div class="ring-inner">
+              <span class="ring-num">1080</span>
+              <span class="ring-unit">kcal</span>
+            </div>
+          </div>
+          <span class="ring-lbl">Kalorier</span>
         </div>
+
+        <div class="ring-item">
+          <div class="ring-wrap" id="ring-protein">
+            <svg class="ring-svg" viewBox="0 0 110 110" width="110" height="110" aria-hidden="true">
+              <circle class="ring-track" cx="55" cy="55" r="44"/>
+              <circle class="ring-fill protein" cx="55" cy="55" r="44" stroke-dashoffset="96"/>
+            </svg>
+            <div class="ring-inner">
+              <span class="ring-num">98</span>
+              <span class="ring-unit">g</span>
+            </div>
+          </div>
+          <span class="ring-lbl">Protein</span>
+        </div>
+
+        <div class="ring-item">
+          <div class="ring-wrap" id="ring-fat">
+            <svg class="ring-svg" viewBox="0 0 110 110" width="110" height="110" aria-hidden="true">
+              <circle class="ring-track" cx="55" cy="55" r="44"/>
+              <circle class="ring-fill fat" cx="55" cy="55" r="44" stroke-dashoffset="100"/>
+            </svg>
+            <div class="ring-inner">
+              <span class="ring-num">42</span>
+              <span class="ring-unit">g</span>
+            </div>
+          </div>
+          <span class="ring-lbl">Fett</span>
+        </div>
+
       </div>
     </section>
 
@@ -417,5 +599,45 @@
     <p>CaloriTrack &copy; 2026 &nbsp;&middot;&nbsp; <a href="https://github.com/jncode99/CaloriTrack">GitHub</a></p>
   </footer>
 
+  <script>
+    (function () {
+      var C = 2 * Math.PI * 44; // 276.46
+
+      var rings = [
+        { id: 'ring-cal',     goal: 2000, min: 400,  max: 2100, val: 1080 },
+        { id: 'ring-protein', goal: 150,  min: 30,   max: 160,  val: 98   },
+        { id: 'ring-fat',     goal: 65,   min: 10,   max: 72,   val: 42   },
+      ];
+
+      rings.forEach(function (r) {
+        r.el = document.getElementById(r.id);
+      });
+
+      function animateNum(el, from, to, dur) {
+        var start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var ease = p < 0.5 ? 2*p*p : -1 + (4 - 2*p) * p;
+          el.textContent = Math.round(from + (to - from) * ease);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function update() {
+        rings.forEach(function (r) {
+          var next = Math.floor(Math.random() * (r.max - r.min) + r.min);
+          var pct  = Math.min(next / r.goal, 1);
+          r.el.querySelector('.ring-fill').style.strokeDashoffset = C * (1 - pct);
+          animateNum(r.el.querySelector('.ring-num'), r.val, next, 1300);
+          r.val = next;
+        });
+        setTimeout(update, 2000 + Math.random() * 2000);
+      }
+
+      setTimeout(update, 800);
+    })();
+  </script>
 </body>
 </html>
